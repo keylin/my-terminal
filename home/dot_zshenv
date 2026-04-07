@@ -1,0 +1,6 @@
+# ─── Environment variables needed by ALL zsh invocations ──
+# (interactive, non-interactive, login, non-login)
+
+# Suppress zoxide doctor check in non-interactive shells (e.g., Claude Code)
+# where chpwd_functions array doesn't survive the eval context.
+export _ZO_DOCTOR=0
