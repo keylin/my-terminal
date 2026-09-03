@@ -3,6 +3,16 @@
 # Usage:
 #   远程: sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply keylin
 #   本地: git clone <repo> && cd my-terminal && ./install.sh
+
+# 用 sh/dash 等非 bash 运行时自动切换到 bash（本脚本依赖 bash 语法）
+if [ -z "${BASH_VERSION:-}" ]; then
+    if command -v bash >/dev/null 2>&1; then
+        exec bash "$0" "$@"
+    fi
+    echo "[FAIL] 本脚本需要 bash，请先安装 bash 或使用 ./install.sh 运行" >&2
+    exit 1
+fi
+
 set -euo pipefail
 
 # ─── Colors ──────────────────────────────────────────────

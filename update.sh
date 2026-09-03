@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 # my-terminal: 一键更新配置 + 升级软件
 # Usage: ./update.sh
+
+# 用 sh/dash 等非 bash 运行时自动切换到 bash（本脚本依赖 bash 语法）
+if [ -z "${BASH_VERSION:-}" ]; then
+    if command -v bash >/dev/null 2>&1; then
+        exec bash "$0" "$@"
+    fi
+    echo "[FAIL] 本脚本需要 bash，请先安装 bash 或使用 ./update.sh 运行" >&2
+    exit 1
+fi
+
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
